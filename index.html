@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlideGen AI - Auto-Generate Presentations from eBooks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="icon.jpg" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="icon.jpg" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-logo">SlideGen AI</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <p class="mt-4 text-gray-400 text-sm">Initializing AI Engine...</p>
+        </div>
+    </div>
+
+    <!-- Background -->
+    <div class="gradient-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-glass fixed w-full z-50 top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-presentation text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-gradient-animate">SlideGen AI</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-gray-300 hover:text-white transition-colors">Features</a>
+                    <a href="#how-it-works" class="text-gray-300 hover:text-white transition-colors">How It Works</a>
+                    <a href="#pricing" class="text-gray-300 hover:text-white transition-colors">Pricing</a>
+                    <button class="btn-primary px-6 py-2.5 rounded-full font-medium text-white btn-glow">
+                        Get Started
+                    </button>
+                </div>
+                <button class="md:hidden text-white text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-xl border-t border-white/10">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#features" class="block text-gray-300 hover:text-white py-2">Features</a>
+                <a href="#how-it-works" class="block text-gray-300 hover:text-white py-2">How It Works</a>
+                <a href="#pricing" class="block text-gray-300 hover:text-white py-2">Pricing</a>
+                <button class="btn-primary w-full py-3 rounded-full font-medium text-white">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="scroll-reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 hover:bg-white/10 transition-all cursor-pointer">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    <span class="text-sm text-gray-300">AI-Powered Presentation Generator</span>
+                    <i class="fas fa-arrow-right text-xs text-gray-400"></i>
+                </div>
+            </div>
+            
+            <h1 class="hero-title scroll-reveal delay-100 mb-6">
+                Transform eBooks into<br>
+                <span class="text-gradient-animate">Stunning Slides</span>
+            </h1>
+            
+            <p class="hero-subtitle scroll-reveal delay-200 mb-10">
+                Upload PDFs, eBooks, or input any topic. Our GenAI creates beautiful, interactive PowerPoint presentations with summaries and visuals automatically.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center scroll-reveal delay-300">
+                <button onclick="scrollToGenerator()" class="btn-primary px-8 py-4 rounded-full font-semibold text-white text-lg btn-glow flex items-center justify-center gap-2">
+                    <i class="fas fa-magic"></i>
+                    Create Presentation
+                </button>
+                <button onclick="showDemo()" class="px-8 py-4 rounded-full font-semibold text-white border border-white/20 hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                    <i class="fas fa-play"></i>
+                    Watch Demo
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20 max-w-3xl mx-auto scroll-reveal delay-400">
+                <div class="text-center">
+                    <div class="stat-number" data-target="50000">0</div>
+                    <p class="text-gray-400 mt-2">Slides Generated</p>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number" data-target="12000">0</div>
+                    <p class="text-gray-400 mt-2">Happy Teachers</p>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number" data-target="99">0</div>
+                    <p class="text-gray-400 mt-2">% Satisfaction</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="absolute top-1/4 left-10 w-20 h-20 bg-indigo-500/20 rounded-full blur-xl animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-10 w-32 h-32 bg-purple-500/20 rounded-full blur-xl animate-pulse delay-1000"></div>
+    </section>
+
+    <!-- Main Generator Section -->
+    <section id="generator" class="py-20 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Generate Your Presentation</h2>
+                <p class="text-gray-400 text-lg">Choose your input method and let AI do the magic</p>
+            </div>
+
+            <!-- Input Tabs -->
+            <div class="flex justify-center mb-12 scroll-reveal">
+                <div class="bg-white/5 backdrop-blur-xl rounded-full p-1.5 border border-white/10 inline-flex">
+                    <button onclick="switchTab('upload')" id="tab-upload" class="tab-btn px-6 py-3 rounded-full font-medium transition-all bg-indigo-600 text-white">
+                        <i class="fas fa-cloud-upload-alt mr-2"></i>Upload File
+                    </button>
+                    <button onclick="switchTab('topic')" id="tab-topic" class="tab-btn px-6 py-3 rounded-full font-medium transition-all text-gray-400 hover:text-white">
+                        <i class="fas fa-keyboard mr-2"></i>Enter Topic
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Section -->
+            <div id="upload-section" class="max-w-3xl mx-auto scroll-reveal">
+                <div class="upload-zone rounded-3xl p-12 text-center cursor-pointer" 
+                     ondrop="handleDrop(event)" 
+                     ondragover="handleDragOver(event)" 
+                     ondragleave="handleDragLeave(event)"
+                     onclick="document.getElementById('fileInput').click()">
+                    
+                    <input type="file" id="fileInput" class="hidden" accept=".pdf,.epub,.doc,.docx,.txt" multiple onchange="handleFileSelect(event)">
+                    
+                    <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-indigo-400"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold mb-3">Drop your files here</h3>
+                    <p class="text-gray-400 mb-6">or click to browse (PDF, EPUB, DOCX, TXT)</p>
+                    
+                    <div class="flex justify-center gap-4 text-sm text-gray-500">
+                        <span class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Up to 50MB</span>
+                        <span class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Multiple files</span>
+                        <span class="flex items-center gap-2"><i class="fas fa-check text-green-400"></i> Auto-extract chapters</span>
+                    </div>
+                </div>
+
+                <!-- File List -->
+                <div id="fileList" class="mt-6 space-y-3 hidden">
+                    <!-- Files will be added here dynamically -->
+                </div>
+            </div>
+
+            <!-- Topic Section -->
+            <div id="topic-section" class="max-w-3xl mx-auto hidden scroll-reveal">
+                <div class="bg-white/5 backdrop-blur-xl rounded-3xl p-8 border border-white/10">
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Presentation Topic</label>
+                        <input type="text" id="topicInput" placeholder="e.g., 'The Solar System', 'World War II', 'Machine Learning Basics'" 
+                               class="glow-input w-full px-6 py-4 rounded-xl text-white placeholder-gray-500 text-lg">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Number of Slides</label>
+                            <select id="slideCount" class="glow-input w-full px-4 py-3 rounded-xl text-white bg-transparent">
+                                <option value="10">10 slides (Standard)</option>
+                                <option value="15">15 slides (Detailed)</option>
+                                <option value="20">20 slides (Comprehensive)</option>
+                                <option value="30">30 slides (Extensive)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Target Audience</label>
+                            <select id="audience" class="glow-input w-full px-4 py-3 rounded-xl text-white bg-transparent">
+                                <option value="elementary">Elementary School</option>
+                                <option value="middle">Middle School</option>
+                                <option value="high">High School</option>
+                                <option value="college">College/University</option>
+                                <option value="professional">Professional Training</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Additional Context (Optional)</label>
+                        <textarea id="contextInput" rows="3" placeholder="Any specific points to cover, learning objectives, or special requirements..." 
+                                  class="glow-input w-full px-4 py-3 rounded-xl text-white placeholder-gray-500 resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="text-center mt-10 scroll-reveal">
+                <button onclick="generatePresentation()" id="generateBtn" class="btn-primary px-12 py-5 rounded-full font-bold text-xl text-white btn-glow inline-flex items-center gap-3">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    Generate Presentation
+                </button>
+                <p class="mt-4 text-gray-400 text-sm">Takes ~30-60 seconds • No credit card required</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processing Section -->
+    <section id="processing" class="py-20 hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="processing-ring mx-auto mb-8"></div>
+            <h3 class="text-3xl font-bold mb-4 text-gradient-animate">AI is crafting your presentation...</h3>
+            <p id="processingStatus" class="text-gray-400 mb-8">Analyzing content structure</p>
+            
+            <div class="bg-white/5 rounded-2xl p-6 max-w-2xl mx-auto">
+                <div class="flex justify-between text-sm text-gray-400 mb-2">
+                    <span>Progress</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="mt-4 flex justify-center gap-2" id="processingSteps">
+                    <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs">Analyzing</span>
+                    <span class="px-3 py-1 rounded-full bg-white/5 text-gray-500 text-xs">Summarizing</span>
+                    <span class="px-3 py-1 rounded-full bg-white/5 text-gray-500 text-xs">Visualizing</span>
+                    <span class="px-3 py-1 rounded-full bg-white/5 text-gray-500 text-xs">Formatting</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="py-20 hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 scroll-reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 mb-4">
+                    <i class="fas fa-check-circle text-green-400"></i>
+                    <span class="text-green-400 text-sm font-medium">Generation Complete!</span>
+                </div>
+                <h2 class="text-4xl font-bold mb-4">Your Presentation is Ready</h2>
+                <p class="text-gray-400">Review, edit, and download your AI-generated slides</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Preview Panel -->
+                <div class="lg:col-span-2 scroll-reveal">
+                    <div class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-semibold">Slide Preview</h3>
+                            <div class="flex gap-2">
+                                <button onclick="prevSlide()" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <span id="slideCounter" class="flex items-center px-4 text-sm text-gray-400">1 / 10</span>
+                                <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="slidePreviewContainer" class="aspect-video bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-8 flex items-center justify-center relative overflow-hidden">
+                            <!-- Dynamic slide content -->
+                            <div id="currentSlide" class="text-center w-full">
+                                <h4 class="text-3xl font-bold mb-4">Introduction to Topic</h4>
+                                <p class="text-gray-400">Key overview points will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions Panel -->
+                <div class="scroll-reveal delay-200">
+                    <div class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 space-y-4">
+                        <h3 class="text-xl font-semibold mb-6">Actions</h3>
+                        
+                        <button onclick="downloadPPTX()" class="w-full btn-primary py-4 rounded-xl font-semibold text-white flex items-center justify-center gap-2 mb-3">
+                            <i class="fas fa-download"></i>
+                            Download PPTX
+                        </button>
+                        
+                        <button onclick="editPresentation()" class="w-full bg-white/5 hover:bg-white/10 border border-white/10 py-4 rounded-xl font-semibold text-white flex items-center justify-center gap-2 mb-3 transition-all">
+                            <i class="fas fa-edit"></i>
+                            Edit Online
+                        </button>
+                        
+                        <button onclick="sharePresentation()" class="w-full bg-white/5 hover:bg-white/10 border border-white/10 py-4 rounded-xl font-semibold text-white flex items-center justify-center gap-2 transition-all">
+                            <i class="fas fa-share-alt"></i>
+                            Share Link
+                        </button>
+
+                        <div class="pt-6 border-t border-white/10">
+                            <h4 class="text-sm font-medium text-gray-400 mb-3">Presentation Details</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Total Slides</span>
+                                    <span id="totalSlides" class="text-white">10</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">File Size</span>
+                                    <span class="text-white">2.4 MB</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Format</span>
+                                    <span class="text-white">PowerPoint (.pptx)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">How It Works</h2>
+                <p class="text-gray-400 text-lg">From content to presentation in 4 simple steps</p>
+            </div>
+
+            <div class="relative grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="step-connector hidden md:block"></div>
+
+                <div class="step-item text-center scroll-reveal delay-100 relative">
+                    <div class="step-number mx-auto mb-6">1</div>
+                    <h3 class="text-xl font-semibold mb-3">Upload Content</h3>
+                    <p class="text-gray-400 text-sm">Drop your PDF, eBook, or enter any topic you want to teach</p>
+                </div>
+
+                <div class="step-item text-center scroll-reveal delay-200 relative">
+                    <div class="step-number mx-auto mb-6">2</div>
+                    <h3 class="text-xl font-semibold mb-3">AI Analysis</h3>
+                    <p class="text-gray-400 text-sm">Our GenAI extracts key concepts and structures the content</p>
+                </div>
+
+                <div class="step-item text-center scroll-reveal delay-300 relative">
+                    <div class="step-number mx-auto mb-6">3</div>
+                    <h3 class="text-xl font-semibold mb-3">Auto-Generate</h3>
+                    <p class="text-gray-400 text-sm">Creates 10+ slides per chapter with summaries and visuals</p>
+                </div>
+
+                <div class="step-item text-center scroll-reveal delay-400 relative">
+                    <div class="step-number mx-auto mb-6">4</div>
+                    <h3 class="text-xl font-semibold mb-3">Download & Teach</h3>
+                    <p class="text-gray-400 text-sm">Get your PPTX file with beautiful, interactive slides</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Powerful Features</h2>
+                <p class="text-gray-400 text-lg">Everything you need to create engaging educational content</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card rounded-2xl p-8 scroll-reveal">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-robot text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">AI-Powered Summaries</h3>
+                    <p class="text-gray-400">Automatically generates concise summaries for each slide using advanced NLP</p>
+                </div>
+
+                <div class="feature-card rounded-2xl p-8 scroll-reveal delay-100">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-images text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Smart Visuals</h3>
+                    <p class="text-gray-400">AI suggests and generates relevant images, charts, and diagrams for each topic</p>
+                </div>
+
+                <div class="feature-card rounded-2xl p-8 scroll-reveal delay-200">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-layer-group text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Chapter Detection</h3>
+                    <p class="text-gray-400">Automatically identifies chapters in eBooks and creates 10 slides per chapter</p>
+                </div>
+
+                <div class="feature-card rounded-2xl p-8 scroll-reveal">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-palette text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Beautiful Templates</h3>
+                    <p class="text-gray-400">Professionally designed templates optimized for education and engagement</p>
+                </div>
+
+                <div class="feature-card rounded-2xl p-8 scroll-reveal delay-100">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-bolt text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Lightning Fast</h3>
+                    <p class="text-gray-400">Generate complete presentations in under 60 seconds, not hours</p>
+                </div>
+
+                <div class="feature-card rounded-2xl p-8 scroll-reveal delay-200">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-shield-alt text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Secure & Private</h3>
+                    <p class="text-gray-400">Your content is encrypted and never stored. Automatic deletion after processing</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview Gallery -->
+    <section class="py-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Sample Outputs</h2>
+                <p class="text-gray-400 text-lg">See what SlideGen AI creates</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="slide-preview scroll-reveal-left">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center">
+                            <i class="fas fa-flask text-blue-400"></i>
+                        </div>
+                        <span class="font-medium">Chemistry</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="slide-content-mock" style="width: 80%"></div>
+                        <div class="slide-content-mock" style="width: 60%"></div>
+                        <div class="slide-content-mock" style="width: 90%"></div>
+                        <div class="slide-content-mock" style="width: 40%"></div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
+                        <span class="text-sm text-gray-500">12 slides</span>
+                        <span class="text-sm text-indigo-400">View <i class="fas fa-arrow-right ml-1"></i></span>
+                    </div>
+                </div>
+
+                <div class="slide-preview scroll-reveal-scale delay-100">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center">
+                            <i class="fas fa-history text-purple-400"></i>
+                        </div>
+                        <span class="font-medium">History</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="slide-content-mock" style="width: 70%"></div>
+                        <div class="slide-content-mock" style="width: 85%"></div>
+                        <div class="slide-content-mock" style="width: 50%"></div>
+                        <div class="slide-content-mock" style="width: 95%"></div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
+                        <span class="text-sm text-gray-500">15 slides</span>
+                        <span class="text-sm text-indigo-400">View <i class="fas fa-arrow-right ml-1"></i></span>
+                    </div>
+                </div>
+
+                <div class="slide-preview scroll-reveal-right delay-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center">
+                            <i class="fas fa-laptop-code text-green-400"></i>
+                        </div>
+                        <span class="font-medium">Programming</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="slide-content-mock" style="width: 75%"></div>
+                        <div class="slide-content-mock" style="width: 65%"></div>
+                        <div class="slide-content-mock" style="width: 80%"></div>
+                        <div class="slide-content-mock" style="width: 45%"></div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
+                        <span class="text-sm text-gray-500">20 slides</span>
+                        <span class="text-sm text-indigo-400">View <i class="fas fa-arrow-right ml-1"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-indigo-600/20 to-purple-600/20 rounded-3xl p-12 md:p-20 text-center border border-white/10 relative overflow-hidden scroll-reveal-scale">
+                <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 animate-pulse"></div>
+                
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 relative z-10">Ready to Transform Your Teaching?</h2>
+                <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto relative z-10">
+                    Join thousands of educators saving hours every week with AI-generated presentations
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+                    <button onclick="scrollToGenerator()" class="btn-primary px-10 py-5 rounded-full font-bold text-lg text-white btn-glow">
+                        Start Creating Free
+                    </button>
+                    <button class="px-10 py-5 rounded-full font-bold text-lg text-white border border-white/20 hover:bg-white/10 transition-all">
+                        Contact Sales
+                    </button>
+                </div>
+
+                <p class="mt-6 text-gray-400 text-sm relative z-10">Free plan includes 3 presentations/month • No credit card required</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-presentation text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-gradient-animate">SlideGen AI</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-sm">
+                        Empowering educators with AI technology to create engaging, beautiful presentations in seconds.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all text-gray-400 hover:text-white">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all text-gray-400 hover:text-white">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Integrations</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">© 2026 CodeWithSufyan. All rights reserved.</p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+        <div>
+            <h4 class="font-semibold">Success</h4>
+            <p class="text-sm text-gray-400" id="toastMessage">Operation completed successfully</p>
+        </div>
+    </div>
+
+    <script>
+        // Page Load Animation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('pageLoader').classList.add('hidden');
+                initScrollAnimations();
+                animateCounters();
+            }, 2000);
+        });
+
+        // Scroll Animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current).toLocaleString();
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target.toLocaleString() + (target === 99 ? '%' : '+');
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Tab Switching
+        function switchTab(tab) {
+            const uploadSection = document.getElementById('upload-section');
+            const topicSection = document.getElementById('topic-section');
+            const uploadTab = document.getElementById('tab-upload');
+            const topicTab = document.getElementById('tab-topic');
+
+            if (tab === 'upload') {
+                uploadSection.classList.remove('hidden');
+                topicSection.classList.add('hidden');
+                uploadTab.classList.add('bg-indigo-600', 'text-white');
+                uploadTab.classList.remove('text-gray-400');
+                topicTab.classList.remove('bg-indigo-600', 'text-white');
+                topicTab.classList.add('text-gray-400');
+            } else {
+                uploadSection.classList.add('hidden');
+                topicSection.classList.remove('hidden');
+                topicTab.classList.add('bg-indigo-600', 'text-white');
+                topicTab.classList.remove('text-gray-400');
+                uploadTab.classList.remove('bg-indigo-600', 'text-white');
+                uploadTab.classList.add('text-gray-400');
+            }
+        }
+
+        // File Upload Handlers
+        let uploadedFiles = [];
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files);
+            processFiles(files);
+        }
+
+        function handleFileSelect(e) {
+            const files = Array.from(e.target.files);
+            processFiles(files);
+        }
+
+        function processFiles(files) {
+            const validTypes = ['application/pdf', 'application/epub+zip', 'application/msword', 
+                              'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
+            
+            files.forEach(file => {
+                if (validTypes.includes(file.type) || file.name.endsWith('.pdf') || file.name.endsWith('.epub') || 
+                    file.name.endsWith('.doc') || file.name.endsWith('.docx') || file.name.endsWith('.txt')) {
+                    uploadedFiles.push(file);
+                }
+            });
+
+            updateFileList();
+            showToast('Files uploaded successfully!');
+        }
+
+        function updateFileList() {
+            const fileList = document.getElementById('fileList');
+            if (uploadedFiles.length === 0) {
+                fileList.classList.add('hidden');
+                return;
+            }
+
+            fileList.classList.remove('hidden');
+            fileList.innerHTML = uploadedFiles.map((file, index) => `
+                <div class="file-item rounded-xl p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                            <i class="fas fa-file-alt text-indigo-400"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-sm">${file.name}</p>
+                            <p class="text-xs text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                        </div>
+                    </div>
+                    <button onclick="removeFile(${index})" class="text-gray-500 hover:text-red-400 transition-colors">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeFile(index) {
+            uploadedFiles.splice(index, 1);
+            updateFileList();
+        }
+
+        // Generate Presentation
+        async function generatePresentation() {
+            const currentTab = document.getElementById('tab-upload').classList.contains('bg-indigo-600') ? 'upload' : 'topic';
+            
+            if (currentTab === 'upload' && uploadedFiles.length === 0) {
+                showToast('Please upload at least one file!', 'error');
+                return;
+            }
+            
+            if (currentTab === 'topic') {
+                const topic = document.getElementById('topicInput').value.trim();
+                if (!topic) {
+                    showToast('Please enter a topic!', 'error');
+                    return;
+                }
+            }
+
+            // Show processing section
+            document.getElementById('generator').classList.add('hidden');
+            document.getElementById('processing').classList.remove('hidden');
+            
+            // Scroll to processing
+            document.getElementById('processing').scrollIntoView({ behavior: 'smooth' });
+
+            // Simulate processing steps
+            const steps = [
+                { status: 'Analyzing content structure...', progress: 25, step: 0 },
+                { status: 'Extracting key concepts...', progress: 50, step: 1 },
+                { status: 'Generating summaries and visuals...', progress: 75, step: 2 },
+                { status: 'Formatting presentation...', progress: 100, step: 3 }
+            ];
+
+            for (let i = 0; i < steps.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                updateProcessing(steps[i]);
+            }
+
+            // Show results
+            setTimeout(() => {
+                document.getElementById('processing').classList.add('hidden');
+                document.getElementById('results').classList.remove('hidden');
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                
+                // Generate mock slides
+                generateMockSlides();
+            }, 1000);
+        }
+
+        function updateProcessing(step) {
+            document.getElementById('processingStatus').textContent = step.status;
+            document.getElementById('progressBar').style.width = step.progress + '%';
+            document.getElementById('progressPercent').textContent = step.progress + '%';
+            
+            // Update step indicators
+            const stepElements = document.getElementById('processingSteps').children;
+            for (let i = 0; i < stepElements.length; i++) {
+                if (i <= step.step) {
+                    stepElements[i].classList.remove('bg-white/5', 'text-gray-500');
+                    stepElements[i].classList.add('bg-green-500/20', 'text-green-400');
+                }
+            }
+        }
+
+        function generateMockSlides() {
+            const slides = [
+                { title: 'Introduction', content: 'Overview of the topic and learning objectives' },
+                { title: 'Key Concepts', content: 'Fundamental principles and core ideas' },
+                { title: 'Historical Context', content: 'Background and development timeline' },
+                { title: 'Main Components', content: 'Breaking down the essential elements' },
+                { title: 'Case Studies', content: 'Real-world examples and applications' },
+                { title: 'Best Practices', content: 'Recommended approaches and methods' },
+                { title: 'Common Challenges', content: 'Typical obstacles and solutions' },
+                { title: 'Future Trends', content: 'Emerging developments and predictions' },
+                { title: 'Summary', content: 'Key takeaways and conclusions' },
+                { title: 'Q&A', content: 'Discussion and questions' }
+            ];
+
+            window.generatedSlides = slides;
+            window.currentSlideIndex = 0;
+            updateSlidePreview();
+        }
+
+        function updateSlidePreview() {
+            const slide = window.generatedSlides[window.currentSlideIndex];
+            document.getElementById('currentSlide').innerHTML = `
+                <h4 class="text-3xl font-bold mb-4">${slide.title}</h4>
+                <p class="text-gray-400 text-lg">${slide.content}</p>
+                <div class="mt-8 flex justify-center gap-4">
+                    <div class="w-32 h-32 rounded-xl bg-white/5 flex items-center justify-center">
+                        <i class="fas fa-image text-4xl text-gray-600"></i>
+                    </div>
+                </div>
+            `;
+            document.getElementById('slideCounter').textContent = `${window.currentSlideIndex + 1} / ${window.generatedSlides.length}`;
+        }
+
+        function nextSlide() {
+            if (window.currentSlideIndex < window.generatedSlides.length - 1) {
+                window.currentSlideIndex++;
+                updateSlidePreview();
+            }
+        }
+
+        function prevSlide() {
+            if (window.currentSlideIndex > 0) {
+                window.currentSlideIndex--;
+                updateSlidePreview();
+            }
+        }
+
+        function downloadPPTX() {
+            showToast('Downloading presentation...');
+            // Simulate download
+            setTimeout(() => {
+                const link = document.createElement('a');
+                link.href = '#';
+                link.download = 'AI_Generated_Presentation.pptx';
+                link.click();
+            }, 1000);
+        }
+
+        function editPresentation() {
+            showToast('Opening online editor...');
+        }
+
+        function sharePresentation() {
+            navigator.clipboard.writeText(window.location.href + '?share=12345');
+            showToast('Link copied to clipboard!');
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const icon = toast.querySelector('i');
+            
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle text-red-400 text-xl';
+            } else {
+                icon.className = 'fas fa-check-circle text-green-400 text-xl';
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function scrollToGenerator() {
+            document.getElementById('generator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showDemo() {
+            showToast('Demo video coming soon!');
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Parallax effect for gradient orbs
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.gradient-orb');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 20;
+                orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
